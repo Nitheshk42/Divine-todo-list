@@ -1,10 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { TodoListComponent } from './todo-list/todo-list.component';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  standalone: true,
+  imports: [TodoListComponent],
+  template: `<app-todo-list></app-todo-list>`
 })
-export class AppComponent {
-  title = 'daily-routine-frontend';
+export class AppComponent implements OnInit {
+  ngOnInit() {
+    if ('Notification' in window)
+      Notification.requestPermission();
+
+  }
 }
